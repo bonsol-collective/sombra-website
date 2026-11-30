@@ -1,8 +1,10 @@
 /* Figma 356:9431 / 320:82780 — 2 × 900px panels, hills photo + 40% black */
-/* overflow: clip keeps the pinned photo inside this section (it would otherwise ride
-   100vh past the end and paint over the next sections) without breaking sticky. */
-.section { position: relative; overflow: clip; background: var(--color-ink); color: var(--color-paper); }
-.pin { position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; overflow: hidden; }
+/* The pin stays in flow (the first panel pulls up over it) so it never sticks past the
+   section's end. No overflow clip on .section: Safari blanks a sticky layer clipped by its
+   own containing block when you scroll fast. */
+.section { position: relative; background: var(--color-ink); color: var(--color-paper); }
+.pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.pin + .panel { margin-top: -100vh; }
 .bg { object-fit: cover; }
 .pin::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); }
 
