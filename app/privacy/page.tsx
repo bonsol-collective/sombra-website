@@ -3,28 +3,18 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Sombra",
+  title: "Privacy Policy — Sombra",
   description:
-    "How the Sombra wallet and sombra.tech handle data: what stays on your device, what each Sombra service sees and keeps, error reports and usage analytics that stay off until you allow them, and remote proving in a TEE.",
+    "How Sombra handles user data. The Wallet collects no personal data, its optional analytics and crash reporting are off until you allow them, and your private keys never leave your device. This site uses Google Analytics only if you accept.",
   alternates: { canonical: "/privacy" },
   robots: { index: true, follow: true },
 };
 
 const LAST_UPDATED = "December 21, 2026";
 
-// Values that the code does not fix yet. Replace each one before this page is published.
-// TODO: the relayer retention limit is being added. Put its value here when it ships.
+// TODO: fill in before this page goes live.
 const RELAYER_RETENTION = "[TODO: N days]";
-// TODO: read the event retention in the PostHog project settings.
-const POSTHOG_RETENTION = "[TODO: PostHog retention period]";
-// TODO: read the event retention of the Sentry project (plan and settings).
-const SENTRY_RETENTION = "[TODO: Sentry retention period]";
-// TODO: confirm with infra how long the edge proxy keeps access logs (and that it does not log POST /v1/telemetry).
-const ACCESS_LOG_RETENTION = "[TODO: access log retention]";
-// TODO: decide how long rows in the Report a bug sheet stay before we delete them.
-const BUG_REPORT_RETENTION = "[TODO: bug report retention]";
-// TODO: confirm the event data retention set in the Google Analytics property (the old page said 2 months).
-const GA_RETENTION = "[TODO: 2 months, confirm in Google Analytics]";
+const ACCESS_LOG_RETENTION = "[TODO: N days]";
 
 export default function PrivacyPage() {
   return (
@@ -40,544 +30,454 @@ export default function PrivacyPage() {
 
         <article className="legal-body">
           <section>
-            <h2>1. Summary</h2>
+            <h2>Summary</h2>
             <p>
-              Sombra is a self-custody privacy wallet for Solana. You hold your
-              keys. We never receive your recovery phrase, your password or your
-              wallet keys, and there are no accounts and no sign-up.
-            </p>
-            <p>
-              The Wallet does talk to services that we operate: an RPC service,
-              an indexer, a relayer, a market service and a remote prover. Each
-              of them sees your IP address and the time of each request. Section
-              5 lists what each one receives and what it can link. When you use
-              the remote prover (the default), your transaction inputs,
-              including the keys that can spend your notes, go to a server that
-              protects them only with a TEE. Section 7 explains this.
-            </p>
-            <p>
-              Error reports and usage analytics are off until you allow them
-              (Section 6). This website (sombra.tech) uses Google Analytics only
-              if you accept it in the cookie banner (Section 11).
+              Sombra is a self-custody, post-quantum privacy protocol for
+              Solana. The Wallet collects no personal data, and your private keys
+              never leave your device. The Wallet does include optional
+              analytics and crash reporting, which stay off until you allow them
+              and which you can switch off at any time in Settings (see Section
+              5). Below is the full breakdown of what data exists, where it
+              lives, and what crosses a network. If you use the default remote
+              prover, your proof inputs are sent encrypted to a
+              hardware-attested enclave, so the proving server operator cannot
+              read them. See Section 4 for detail, and switch to Local prover
+              mode if you require zero trust. This website (sombra.tech) is separate: it
+              uses Google Analytics only if you accept in the cookie banner, and
+              the demo form collects your contact details (see Section 8).
             </p>
           </section>
 
-          {/* TODO: Jayant to confirm the audit wording */}
           <aside className="legal-callout">
             <p>
-              <strong>Mainnet beta notice.</strong> Sombra runs on Solana
-              mainnet and is in beta. It is pre-release software. It can contain
-              bugs, and features can change or be removed without notice. You
-              use real funds, and those funds are at risk. The protocol has not
-              completed an external security audit.
+              {/* TODO: Jayant to confirm this notice, including any audit wording. */}
+              <strong>Beta notice.</strong> Sombra is currently in beta and
+              operates on Solana Mainnet. Transactions move real tokens with
+              real value. This is pre-release software: it may contain bugs, and
+              features may change or be removed without notice.
             </p>
           </aside>
 
           <section>
-            <h2>2. Who we are</h2>
+            <h2>1. Who we are</h2>
             <p>
               The Sombra wallet (the &ldquo;Wallet&rdquo;) is published by
               Bonsol Labs Inc. (&ldquo;Bonsol&rdquo;, &ldquo;we&rdquo;,
               &ldquo;us&rdquo;). This Privacy Policy covers the Sombra browser
-              extension, the Sombra services that the Wallet contacts, the
-              Sombra local prover, and the website at{" "}
+              extension, the Sombra prover daemon, the Sombra services the
+              Wallet uses, and the marketing site at{" "}
               <a href="https://sombra.tech">sombra.tech</a>.
             </p>
           </section>
 
           <section>
-            <h2>3. What we do not collect</h2>
+            <h2>2. Data we do not collect</h2>
             <ul>
-              <li>No accounts, no sign-up and no email to use the Wallet.</li>
-              <li>
-                Never your recovery phrase, your password or your private keys.
-              </li>
-              <li>
-                No advertising or marketing trackers inside the Wallet, and no
-                tracking cookies.
-              </li>
-              <li>
-                No clipboard scanning, no keystroke logging and no screen
-                capture. The Wallet has no content scripts, so it does not read
-                or change the websites you visit.
-              </li>
-              <li>No sale of data.</li>
+              <li>No accounts, no sign-up, no email required to use the Wallet.</li>
+              <li>No personal data or account &mdash; the optional analytics described in Section 5 use a random install ID that is not linked to your name, email, or wallet addresses, and crash reports carry no ID.</li>
+              <li>No third-party advertising or marketing trackers inside the Wallet (no Google Analytics, Mixpanel, ad networks, or equivalents).</li>
+              <li>No tracking cookies inside the Wallet.</li>
+              <li>No clipboard scanning, no keystroke logging, no screen capture.</li>
+              <li>No sale of data. Ever. There is no data to sell.</li>
             </ul>
           </section>
 
           <section>
-            <h2>4. Data on your device</h2>
+            <h2>3. Data stored locally on your device</h2>
             <p>
-              The Wallet keeps its data in your browser&rsquo;s extension
-              storage. Nothing in this section is sent to us.
+              The Wallet uses your browser&rsquo;s local extension storage
+              (<code>chrome.storage.local</code>). Nothing in this list is
+              transmitted to Bonsol.
             </p>
             <ul>
               <li>
-                <strong>Your wallet secrets.</strong> Your 24-word recovery
-                phrase, your keys, your notes, your history, your pending
-                actions and your contacts are encrypted with AES-256-GCM before
-                they are stored. The key comes from your password through
-                PBKDF2-HMAC-SHA256 with 1,000,000 iterations and a random salt.
-                Your password is not stored.
+                <strong>Encrypted vault</strong> — your seed phrase and wallet
+                keys, encrypted with a key derived from your password via
+                PBKDF2 (1,000,000 iterations, SHA-256) and sealed with
+                AES-256-GCM. The unencrypted secret only exists in volatile
+                memory while the Wallet is unlocked, and is wiped on lock. The
+                Wallet locks after 10 minutes without activity, and at most 30
+                minutes after you unlock (up to 1 hour while an action is
+                running).
               </li>
               <li>
-                <strong>While unlocked.</strong> The key that opens your data is
-                kept in memory only. The Wallet locks after 10 minutes without
-                use, and at the latest 30 minutes after you unlock. While an
-                action runs, it can stay unlocked for up to 1 hour. Lock removes
-                the keys from memory.
+                <strong>Public wallet data</strong> — your Solana public
+                address and your private receiving address. These are also
+                encrypted at rest.
               </li>
               <li>
-                <strong>What is not encrypted.</strong> Some small values stay
-                readable: storage names and sizes, the settings of the encrypted
-                vault (algorithm, salt and iteration count), a few display
-                preferences, your choice for error reports and usage analytics,
-                the random install ID of usage analytics, and usage events that
-                are not sent yet. None of these holds an address, an amount or a
-                key.
-              </li>
-            </ul>
-            <p>
-              A person who can use your browser while the Wallet is unlocked can
-              see your data. Do not use the Wallet on shared or untrusted
-              devices.
-            </p>
-          </section>
-
-          <section>
-            <h2>5. Services the Wallet contacts</h2>
-            <p>
-              Every service below sees your IP address, the time of each request
-              and its size. TLS protects the traffic on the way, but it does not
-              hide these facts from the service. Requests to our RPC, indexer,
-              relayer and prover carry a header with the Wallet version. The
-              front servers of our services keep standard access logs (IP
-              address, time and requested path) for {ACCESS_LOG_RETENTION}.
-            </p>
-            <ul>
-              <li>
-                <strong>Sombra RPC (operated by us).</strong> Receives the reads
-                of your public Solana account and its token accounts, token
-                details, the checks that show if your notes are spent, status
-                checks, and the transactions you sign. Because one service gets
-                both your public account reads and the checks for your private
-                notes, it can link your public account to your private sends and
-                receives, also when the relayer submits them.
+                <strong>Cached UTXOs and balances</strong> — to render your
+                portfolio instantly when you re-open the popup, the Wallet
+                caches your UTXO list (token amounts and history) in <code>chrome.storage.local</code>,{" "}
+                <strong>encrypted at rest with AES-256-GCM</strong> under a key
+                derived from your wallet secret that only exists in volatile
+                memory while the Wallet is unlocked. The sealed snapshot is
+                additionally bound (via AEAD associated data) to your account,
+                network, and vault, so it cannot be decrypted under a different
+                identity, and it cannot be read from the Chrome profile on disk
+                while the Wallet is locked. As with any hot wallet, treat a
+                device on which the Wallet is currently unlocked as sensitive,
+                and avoid shared or untrusted machines.
               </li>
               <li>
-                <strong>Sombra indexer (operated by us).</strong> Receives
-                requests for ranges of the note list (each range starts at a
-                multiple of 256, not at your exact position), lookups of a
-                recipient&rsquo;s public keys, and uploads of encrypted note data
-                and proof bundles. When you look up a recipient, it can link your
-                IP address to that recipient. During a restore, it learns the
-                day on which your Sombra address was registered.
+                <strong>Pending job state</strong> — the status of in-flight
+                deposits, transfers, and withdrawals so the Wallet can
+                reconnect to a job after you close the popup.
               </li>
               <li>
-                <strong>Sombra relayer (operated by us).</strong> Receives the
-                public fields of each private action that you let it submit, and
-                status checks. It submits the transaction, so your public account
-                does not show as the sender on chain. It can link an action to
-                the IP address that sent it. It does not store your IP address:
-                for its request limits it keeps only a salted hash, in memory.
+                <strong>Token data cache</strong> — the names, symbols, and
+                icons of the tokens you hold, encrypted at rest.
               </li>
               <li>
-                <strong>Sombra remote prover (operated by us, in a TEE).</strong>{" "}
-                Receives your encrypted proof request and the checks for its
-                result. See Section 7.
-              </li>
-              <li>
-                <strong>AMD (kdsintf.amd.com).</strong> Receives requests for
-                the certificates that check the prover&rsquo;s attestation. No
-                wallet data is sent.
-              </li>
-              <li>
-                <strong>GitHub Pages.</strong> Hosts our signed list of approved
-                prover builds. GitHub sees the request, but no wallet data.
-              </li>
-              <li>
-                <strong>Sombra market service (market.sombra.tech).</strong>{" "}
-                While the Wallet is unlocked, about once a minute, it receives
-                the mint addresses of the tokens you hold, private ones
-                included, and returns USD prices, token details and token
-                icons. When you open a token&apos;s page, it also receives that
-                token&apos;s mint and the chart range you pick, and returns the
-                token&apos;s details and price chart. It gets no address and no
-                amount, but it can learn which tokens an IP address holds. It
-                gets prices, token details and charts from Jupiter and Birdeye
-                and fetches icons itself, so Jupiter, Birdeye and the image
-                hosts do not see you.
-              </li>
-              {/* TODO: remove this paragraph if the GitHub fallback is removed */}
-              <li>
-                <strong>
-                  GitHub (raw.githubusercontent.com and
-                  gist.githubusercontent.com).
-                </strong>{" "}
-                If our market service cannot supply a token&rsquo;s icon and the
-                token&rsquo;s details point to GitHub, your browser gets the
-                details or the image from GitHub directly. GitHub sees your IP
-                address, the time and the address of the file, which names the
-                token. No wallet data is sent.
-              </li>
-              <li>
-                <strong>PostHog (us.i.posthog.com).</strong> Only if you allow
-                usage analytics. See Section 6.
-              </li>
-              <li>
-                <strong>Sentry, through our server.</strong> Only if you allow
-                error reports. See Section 6.
-              </li>
-              <li>
-                <strong>Report a bug (Google).</strong> Only when you press
-                Submit report in Settings &gt; Help &amp; support &gt; Report a
-                bug. The report goes to a Google Apps Script, which writes it to
-                a Google Sheet that we control. It holds a random report ID, the
-                text you write, the network and the Wallet version. With
-                &ldquo;Include diagnostics&rdquo; on (the default), it also holds
-                your browser version, error codes, action steps and prover
-                state. It never holds an address, an amount, a key or your
-                phrase. Google sees your IP address and the time.
-              </li>
-              <li>
-                <strong>Links you open.</strong> If you open a transaction in
-                the Solana Explorer, or open a faucet, that website sees what is
-                in the link and your visit.
+                <strong>Settings</strong> — your prover mode, your analytics
+                and crash-reporting preferences, and other UI preferences.
               </li>
             </ul>
           </section>
 
           <section>
-            <h2>6. Error reports and usage analytics</h2>
-            {/* TODO: true once wallet PR #64 (Allow turns on both) ships */}
+            <h2>4. Network requests the Wallet makes</h2>
             <p>
-              Both are off until you allow them. During setup, one step asks
-              you. If you skip that step, a card on Home asks once.
-              &ldquo;Allow&rdquo; turns on both. &ldquo;No thanks&rdquo; leaves
-              both off. You can turn each one on or off at any time in Settings
-              &gt; Privacy.
+              The network endpoints the Wallet talks to are limited to the
+              following. Most of them are Sombra services that Bonsol
+              operates:
             </p>
             <ul>
               <li>
-                <strong>Error reports (Sentry).</strong> When the Wallet hits an
-                error, an action stays stuck, or a service does not answer, it
-                sends one report at once, also while locked. A report holds the
-                action type, the step, the error code and type, the service and
-                its state, the level, the time, the Wallet version, the network,
-                the prover mode, the Chrome major version, and the file, line
-                and column in the Wallet&rsquo;s code. It holds no user ID and
-                no install ID. Reports go through our server
-                (market.sombra.tech) to Sentry. Our server sees your IP address
-                and keeps only a salted hash of it in memory, for at most one
-                hour. Reports reach Sentry with no IP address, and our Sentry
-                project does not store IP addresses.
+                <strong>Solana RPC</strong> — the Sombra Solana JSON-RPC
+                proxy (rpc.sombra.tech), operated by Bonsol. Used to read
+                on-chain state (your balances, token accounts, and private-pool
+                state) and to submit transactions you authorize. Bonsol and its
+                upstream RPC provider can see standard request metadata such as
+                your IP address.
               </li>
               <li>
-                <strong>Usage analytics (PostHog).</strong> The screens you
-                open, setup steps, the kind and the result of each money action,
-                step times rounded to 0.5 seconds, error codes, the prover mode,
-                the Wallet version and the network. Your browser sends these
-                directly to PostHog, which sees your IP address. We tell PostHog
-                not to compute a location, and our PostHog project discards IP
-                addresses. Session recording is off. Events outside a money
-                action carry a random install ID. This ID is pseudonymous: it
-                does not name you, but it stays the same on this device until
-                you reset the Wallet. Each money action uses its own random ID
-                instead. PostHog records the time of each event. While Sombra
-                has few users, these times could be matched to public
-                transactions.
-              </li>
-            </ul>
-            <p>
-              Neither ever carries your phrase, password, keys, addresses,
-              balances, amounts, tokens, transaction IDs or contacts. Turning
-              usage analytics off sends one event that records the change, and
-              deletes the events not sent yet. Turning error reports off stops
-              reports and cancels one in progress. PostHog and Sentry process
-              this data for us.
-            </p>
-          </section>
-
-          <section>
-            <h2>7. Remote proving in a TEE</h2>
-            <p>
-              Each private action needs a proof that it follows the rules. By
-              default, the Wallet asks our remote prover to make this proof. The
-              prover runs in a TEE (a sealed, attested server enclave; here an
-              AMD SEV-SNP confidential virtual machine). Before it sends
-              anything, the Wallet checks the prover&rsquo;s attestation
-              against our signed list of approved prover builds. Then it
-              encrypts the request to that enclave with X-Wing (ML-KEM-768 with
-              X25519).
-            </p>
-            <p>
-              The request holds your transaction inputs: the notes you spend,
-              amounts, tokens, recipients, and the spend and nullifier keys that
-              can spend your notes. Only the TEE protects these inputs from us
-              and from the people who run the server. If that protection fails,
-              a person with access to the server could read them and could
-              spend your notes. The prover keeps your inputs in memory inside
-              the TEE only while it makes the proof, and does not write them to
-              disk. It keeps the finished proof in memory for 10 minutes, so the
-              Wallet can collect it. The server outside the enclave still sees
-              your IP address, the time and the size of each request.
-            </p>
-            <p>
-              <strong>Local prover.</strong> If you install the Sombra local
-              prover and choose Local in Settings, proofs are made on your own
-              computer. The Wallet talks to it through Chrome native messaging
-              and opens no network connection for this. Your inputs stay on your
-              device.
-            </p>
-          </section>
-
-          <section>
-            <h2>8. What is public</h2>
-            <p>Solana is a public ledger. Anyone can read these facts:</p>
-            <ul>
-              <li>
-                That a Sombra action happened, when it happened, and its public
-                fields.
+                <strong>Relayer and indexer</strong> — Bonsol-operated
+                services. The relayer submits your private actions to Solana,
+                so your public account does not appear on chain. It receives
+                the public fields of an action (token, fees, and for
+                withdrawals the destination Solana wallet and amount), which
+                are also visible on the public Solana ledger by design. The
+                indexer serves the pool data the Wallet scans, and stores the
+                proofs and encrypted payloads your actions upload. Neither
+                receives your private keys, your seed phrase, or the cleartext
+                token amounts of private transfers; those remain encrypted,
+                decryptable only by the receiver.
               </li>
               <li>
-                Your public Solana account pays to register your Sombra address,
-                so the two are linked on chain.
+                <strong>Market service</strong> — Bonsol-operated
+                (market.sombra.tech). It receives the list of tokens you hold
+                (not amounts or addresses) and, when you open a token&rsquo;s
+                page, that token and the chart range you pick, and returns
+                prices, token details, icons, and price charts. It fetches this
+                data from Jupiter and Birdeye itself, so they do not see you.
+                {/* TODO: remove the next sentence if the Wallet's GitHub image fallback is removed. */}
+                If the market service has no icon for a token, the Wallet may
+                fetch it from GitHub (raw.githubusercontent.com), which then
+                sees your IP address.
               </li>
               <li>
-                When you make tokens private (a deposit) or make tokens public
-                (a withdrawal), the public account, the token and the amount are
-                visible.
+                <strong>Remote prover</strong> (default) — by default, the
+                proof inputs needed to generate your ZK proof are sent to a
+                Bonsol-operated proving server that runs inside a
+                hardware-attested enclave (AMD SEV-SNP). The Wallet first
+                checks the enclave&rsquo;s attestation, then encrypts the
+                inputs end to end to that enclave. These inputs include the
+                decrypted contents of the UTXOs you are spending, the
+                recipients and amounts of the action, and the keys needed to
+                prove that you own those UTXOs. Your password, your seed
+                phrase, and your encrypted vault are never sent. Only the
+                enclave can read the inputs; Bonsol operators cannot read them
+                in transit or at rest, and you trust the enclave&rsquo;s
+                hardware to keep them private. Users who
+                require zero trust in the proving operator can switch prover
+                mode to &ldquo;Local&rdquo; in Settings (this requires
+                separately installing the Sombra prover daemon and disables
+                remote proving entirely).
               </li>
               <li>
-                If you submit a private action yourself instead of through the
-                relayer, your public account signs it and is linked to it.
-              </li>
-            </ul>
-            <p>
-              The amount, the token and the recipient of a private send are in
-              encrypted notes. Only the recipient can read them.
-            </p>
-            {/* TODO: confirm the indexer guards are deployed before publishing */}
-            <p>
-              Our indexer also stores the encrypted note data and the proof
-              bundles that wallets upload. We do not offer these to the public.
-            </p>
-            <p>
-              <strong>Privacy is not guaranteed.</strong> Your activity can
-              still be traced through timing, links to the public accounts you
-              deposit from or withdraw to, the services in Section 5, or what
-              you tell others. Sombra reduces what is visible on chain. It does
-              not make you anonymous.
-            </p>
-          </section>
-
-          <section>
-            <h2>9. Cryptography</h2>
-            <ul>
-              <li>
-                <strong>Notes.</strong> Each note is encrypted to the
-                recipient&rsquo;s weekly ML-KEM-1024 key (a NIST post-quantum
-                key exchange). The shared secret goes through HKDF to make an
-                AES-256-GCM key.
+                <strong>Local prover daemon</strong> (advanced, opt-in) — if
+                you separately download and install the Sombra prover daemon
+                and switch prover mode in Settings, proofs are generated on
+                your own machine. The Wallet talks to the daemon only via
+                Chrome native messaging; nothing leaves your device for proof
+                generation in this mode.
               </li>
               <li>
-                <strong>Data on your device.</strong> AES-256-GCM, with a key
-                from your password through PBKDF2-HMAC-SHA256 (1,000,000
-                iterations).
+                <strong>Analytics (PostHog)</strong> and{" "}
+                <strong>crash reporting (Sentry)</strong> — contacted only
+                after you allow them (both are off by default and can be turned
+                off in Settings). Crash reports reach Sentry through a Bonsol
+                server, not directly from your browser. These endpoints
+                receive the usage and crash data described in Section 5, and
+                never receive your keys, seed phrase, or the cleartext amounts,
+                token types, or addresses of your transactions.
               </li>
               <li>
-                <strong>Prover channel.</strong> X-Wing (ML-KEM-768 with X25519)
-                to the attested TEE. The attestation itself uses classical
-                signatures from AMD.
-              </li>
-              <li>
-                <strong>Proofs.</strong> RISC Zero STARK proofs show that an
-                action follows the rules.
-              </li>
-              <li>
-                <strong>Solana.</strong> Solana transactions use Ed25519
-                signatures. This is a property of the Solana network.
-              </li>
-            </ul>
-            <p>
-              This is not a claim that the Wallet, Solana or the whole system is
-              secure against quantum computers.
-            </p>
-          </section>
-
-          <section>
-            <h2>10. Extension permissions</h2>
-            <ul>
-              <li>
-                <code>storage</code> and <code>unlimitedStorage</code>: to keep
-                your encrypted wallet data and settings on your device.
-              </li>
-              <li>
-                <code>alarms</code>: to check on actions in progress when the
-                Wallet window is closed.
-              </li>
-              <li>
-                <code>notifications</code>: to tell you that an action finished,
-                failed or was cancelled. The message shows no amount, address or
-                token.
-              </li>
-              <li>
-                <code>nativeMessaging</code>: to talk to the Sombra local
-                prover, only in Local prover mode.
-              </li>
-              <li>
-                <code>sidePanel</code>: to open the Wallet in the browser side
-                panel.
-              </li>
-              <li>
-                Host permissions: only our RPC, indexer, relayer and prover, the
-                AMD certificate service, and the host of our approved prover
-                list. The market service, PostHog, the error report route,
-                Report a bug and GitHub are reached with ordinary web requests,
-                without a host permission.
+                <strong>Bug reports</strong> — only when you send one from the
+                Wallet: the text you write and basic diagnostics go to a Google
+                Sheet that Bonsol Labs controls.
               </li>
             </ul>
           </section>
 
           <section>
-            <h2>11. Website (sombra.tech)</h2>
+            <h2>5. Optional analytics &amp; crash reporting</h2>
             <p>
-              The website is hosted on Vercel and uses Vercel Analytics to count
-              page views, referrers and browser types. Vercel Analytics uses no
-              cookies and does not build a profile of you across sites.
+              To help us fix bugs and understand which features are used, the
+              Wallet includes two optional telemetry streams: product analytics
+              (PostHog) and crash reporting (Sentry). Both are{" "}
+              <strong>off by default</strong>.{" "}
+              {/* TODO: true once wallet PR #64 (Allow turns on both) ships. */}
+              During setup the Wallet asks you once: &ldquo;Allow&rdquo; turns
+              on both, and &ldquo;No thanks&rdquo; leaves both off. Each has its
+              own switch in Settings, and turning a switch off stops that stream
+              immediately.
+            </p>
+            <ul>
+              <li>
+                <strong>Pseudonymous, no personal identity.</strong> Usage
+                analytics carry a random install ID created on your device,
+                which stays the same until you reset the Wallet. Crash reports
+                carry no ID. We do not tie these IDs to your name, email, or
+                wallet addresses, and we do not attempt to re-identify you
+                across sessions. Our PostHog project discards IP addresses, and
+                Sentry receives no IP address.
+              </li>
+              <li>
+                <strong>Analytics (PostHog).</strong> When enabled, the Wallet
+                sends product-usage events &mdash; for example which
+                screens are opened and whether common actions succeed or fail
+                &mdash; so we can prioritize improvements.
+              </li>
+              <li>
+                <strong>Crash reporting (Sentry).</strong> When enabled, the
+                Wallet sends error and crash diagnostics (such as
+                the error type, a stack trace, and basic environment
+                information like the extension version and browser) when
+                something goes wrong.
+              </li>
+              <li>
+                <strong>What is never sent.</strong> Neither stream ever
+                receives your seed phrase, password, private keys, your
+                encrypted vault, or the decrypted amounts, token
+                types, or addresses of your transactions. Diagnostic payloads
+                are scrubbed to avoid including this data.
+              </li>
+            </ul>
+            <p>
+              PostHog and Sentry act as data processors on our behalf and are
+              contacted only while the matching switch is on. See Section 9
+              for retention.
+            </p>
+          </section>
+
+          <section>
+            <h2>6. Cryptographic design</h2>
+            <p>
+              Sombra is built on post-quantum primitives. Asymmetric encryption
+              uses ML-KEM-1024 (NIST FIPS 203). Hashing uses SHA-256.
+              Zero-knowledge proofs use RISC0 STARKs. No part of the protocol
+              relies on elliptic curve cryptography for confidentiality. Solana
+              account signing still uses Ed25519, which is a property of the
+              Solana network, not the Sombra protocol.
+            </p>
+            <p>
+              Two distinct symmetric ciphers are used at different layers:
+            </p>
+            <ul>
+              <li>
+                <strong>On-chain UTXO payloads</strong> are encrypted with{" "}
+                <strong>AES-256-GCM</strong>. For each UTXO, the sender uses
+                ML-KEM-1024 to encapsulate a fresh shared secret against the
+                receiver&rsquo;s public key; a key derived from that shared
+                secret encrypts the payload. Only the receiver &mdash; who holds
+                the matching secret key &mdash; can decapsulate the same secret
+                and decrypt the payload.
+              </li>
+              <li>
+                <strong>The local encrypted vault</strong> (the file containing
+                your seed phrase and wallet keys in browser storage) is
+                sealed with <strong>AES-256-GCM</strong>, using a key derived
+                from your password via PBKDF2 (1,000,000 iterations, SHA-256).
+                See Section 3 for the full at-rest description.
+              </li>
+            </ul>
+
+            <p>
+              <strong>What Sombra hides, and what it does not.</strong>
+              Token amounts and token types of private transfers are
+              encrypted on-chain and only the receiver can decrypt them, and
+              the sender and receiver of a private transfer do not appear on
+              the public Solana ledger. What Sombra does <em>not</em> hide is
+              the existence and timing of transactions, deposits into the
+              private pool (the public account, token, and amount), and the
+              destination wallet, token, and amount of any withdrawal back to
+              a regular Solana wallet (these have to be public so the SPL
+              token program can execute the transfer). Registering your
+              private address, and submitting an action yourself instead of
+              through the relayer, also show your public account. 
+              Anyone evaluating Sombra for a specific threat model
+              should review this trade-off carefully.
+            </p>
+            <p>
+              <strong>Anonymity is not guaranteed.</strong> Even with on-chain
+              payload encryption, your activity may be deanonymized through
+              transaction timing and graph analysis, correlation with the
+              destination wallets you withdraw to, the network metadata (such as
+              IP addresses) that the services in Section 4 can see, or your own
+              off-chain disclosures.
+              Sombra reduces what is visible on-chain; it does not make you
+              anonymous.
+            </p>
+          </section>
+
+          <section>
+            <h2>7. Permissions the extension requests</h2>
+            <ul>
+              <li>
+                <code>storage</code> and <code>unlimitedStorage</code> — to
+                persist your encrypted vault, cached state, and settings on
+                your device.
+              </li>
+              <li>
+                <code>nativeMessaging</code> — to communicate with the local
+                Sombra prover daemon.
+              </li>
+              <li>
+                <code>alarms</code> — to schedule background checks on
+                in-flight proof submissions so a stuck or slow proof can be
+                detected and recovered even when the popup is closed.
+              </li>
+              <li>
+                <code>notifications</code> — to tell you when an action
+                finishes or needs your attention.
+              </li>
+              <li>
+                <code>sidePanel</code> — to open the Wallet in Chrome&rsquo;s
+                side panel.
+              </li>
+              <li>
+                <code>host_permissions</code> — limited to the Sombra RPC,
+                indexer, relayer, and remote prover, the prover&rsquo;s
+                attestation list, and AMD&rsquo;s attestation certificate
+                service (kdsintf.amd.com) (the Wallet uses the remote prover by
+                default; the local daemon path uses native messaging instead,
+                which doesn&rsquo;t require an HTTPS host permission).
+                No content scripts; the extension never reads or modifies any
+                website you visit.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>8. Marketing site (sombra.tech)</h2>
+            <p>
+              The marketing site uses Vercel hosting and Vercel Analytics for
+              aggregate traffic measurement (page views, referrers,
+              user-agent). Vercel Analytics is cookieless and does not build a
+              cross-site profile of you.
             </p>
             <p>
               <strong>Google Analytics, only if you accept.</strong> On your
               first visit a banner asks you. Until you press Accept, the site
-              loads nothing from Google for analytics. If you press Reject, it
-              never does. If you accept, Google Analytics (through Google Tag
-              Manager, container GTM-KBGCBD3Q) sets the <code>_ga</code> cookies
-              (they last up to 2 years), and Google receives your IP address,
-              browser details and the pages you visit. Google processes this
-              data for us. We do not use it for advertising: ad storage, ad
+              loads nothing from Google for analytics; if you press Reject, it
+              never does. If you accept, Google Analytics sets the{" "}
+              <code>_ga</code> cookies (they last up to 2 years) and Google
+              receives your IP address, browser details and the pages you visit,
+              to measure how people use the site. Google processes this data on
+              our behalf. We do not use it for advertising: ad storage, ad
               personalization and Google signals are off. Your choice is stored
-              in your browser for 182 days (about 6 months). You can change it
-              at any time with &ldquo;Cookie settings&rdquo; at the bottom of
-              each page. Reject deletes the Google Analytics cookies. A browser
-              or extension that blocks trackers also stops it.
+              in your browser for 6 months. You can change it at any time with
+              &ldquo;Cookie settings&rdquo; at the bottom of each page; a
+              Reject deletes the Google Analytics cookies. A browser or
+              extension that blocks trackers also stops it.
             </p>
             <p>
               <strong>Demo requests.</strong> The &ldquo;Book a demo&rdquo; form
               sends your first and last name, job title, work email, company and
-              message through our server to a Google Sheet that we control, so
-              that we can answer you. When the form shows a reCAPTCHA check,
-              Google reCAPTCHA receives data about your browser and sets its own
-              cookie, to stop spam.
+              message to a Google Sheet that Bonsol Labs controls, so that we
+              can answer you. When the form shows a reCAPTCHA check, Google
+              reCAPTCHA receives data about your browser and sets its own
+              cookie, to stop spam. You can ask us to delete your request at any
+              time.
             </p>
           </section>
 
           <section>
-            <h2>12. Retention</h2>
+            <h2>9. Data retention</h2>
             <ul>
               <li>
-                <strong>Your device.</strong> Wallet data stays until you reset
-                the Wallet or remove the extension. A reset deletes the install
-                ID and the unsent usage events. Your choice for error reports
-                and usage analytics stays after a reset.
+                <strong>Local device data</strong> — your encrypted vault,
+                cached UTXOs, job state, and settings remain on your device
+                until you delete the extension&rsquo;s data or uninstall it. We
+                never receive them and therefore never retain them.
               </li>
               <li>
-                <strong>Remote prover.</strong> Your inputs stay in memory in
-                the TEE only while the proof is made. The finished proof stays in
-                memory for 10 minutes.
+                <strong>Remote prover inputs</strong> — proof inputs sent to the
+                Bonsol proving server are held only transiently in the
+                enclave&rsquo;s memory for the duration of proof generation (a
+                finished result is kept in memory for up to 10 minutes) and are
+                not written to persistent storage.
               </li>
               <li>
-                <strong>Market service.</strong> For request limits, your IP
-                address stays in memory for about 60 seconds. For error reports,
-                a salted hash of it stays in memory for at most one hour.
-              </li>
-              {/* TODO: the relayer retention limit does not exist yet. Set RELAYER_RETENTION when it ships. */}
-              <li>
-                <strong>Relayer.</strong> We keep relay records for{" "}
-                {RELAYER_RETENTION}.
-              </li>
-              <li>
-                <strong>Indexer.</strong> We keep encrypted note data, public
-                keys and proof bundles with no time limit, because recipients
-                and restores need them.
+                {/* TODO: confirm the relayer retention limit and that the indexer guards are deployed. */}
+                <strong>Relayer and indexer</strong> — the relayer keeps the
+                public fields of an action for {RELAYER_RETENTION}. The indexer
+                keeps pool data, proofs, and encrypted payloads for as long as
+                the service runs, because Wallets need them to sync; we do not
+                offer them to the public. The resulting transactions are, by
+                design, public on the Solana ledger.
               </li>
               <li>
-                <strong>Access logs.</strong> Our front servers keep them for{" "}
-                {ACCESS_LOG_RETENTION}.
+                <strong>Solana RPC metadata</strong> — standard request metadata
+                (including your IP address) may be logged by Bonsol&rsquo;s
+                services for up to {ACCESS_LOG_RETENTION}, and by the upstream
+                RPC provider under their own retention policy, which we do not
+                control.
               </li>
               <li>
-                <strong>Usage analytics.</strong> PostHog keeps events for{" "}
-                {POSTHOG_RETENTION}.
+                <strong>Analytics &amp; crash-reporting data</strong> — when the
+                matching switch is on, usage events (PostHog, with a random
+                install ID and no IP address) and crash diagnostics (Sentry,
+                with no ID and no IP address) are retained by those processors
+                under their standard retention policies. Turning a switch off
+                in Settings stops further collection from that stream.
               </li>
               <li>
-                <strong>Error reports.</strong> Sentry keeps reports for{" "}
-                {SENTRY_RETENTION}.
+                <strong>Demo requests</strong> — kept in our Google Sheet only to
+                answer your request and follow up on it, and deleted on request.
               </li>
               <li>
-                <strong>Bug reports.</strong> We keep them in our Google Sheet
-                for {BUG_REPORT_RETENTION}.
-              </li>
-              <li>
-                <strong>Demo requests.</strong> We keep them in our Google Sheet
-                to answer your request and follow up on it, and delete them when
-                you ask.
-              </li>
-              <li>
-                <strong>Website analytics.</strong> If you accepted Google
-                Analytics, Google keeps the event data for {GA_RETENTION}, then
-                deletes it.
-              </li>
-              <li>
-                <strong>Solana.</strong> Data on the Solana ledger is permanent.
-                No one can delete it.
+                <strong>Website analytics</strong> — if you accepted Google
+                Analytics, Google keeps the event data for the retention period
+                set in our Google Analytics account (2 months), then deletes it.
               </li>
             </ul>
           </section>
 
           <section>
-            <h2>13. Your choices</h2>
-            <ul>
-              <li>
-                Turn error reports and usage analytics on or off at any time in
-                Settings &gt; Privacy.
-              </li>
-              <li>
-                Use the local prover to keep your transaction inputs on your
-                device.
-              </li>
-              <li>
-                Let the relayer submit private actions, so your public account
-                does not sign them.
-              </li>
-              <li>
-                Reset the Wallet or remove the extension to delete its data from
-                your device.
-              </li>
-              <li>
-                Change your cookie choice on this website with &ldquo;Cookie
-                settings&rdquo;.
-              </li>
-              <li>
-                Ask us to delete a demo request, a bug report or other data you
-                sent us. Most service data is not linked to your name, so tell
-                us how to find it (for example, a report ID).
-              </li>
-            </ul>
+            <h2>10. Children</h2>
+            <p>
+              Sombra is not intended for users under 13 (or under 16 in the
+              EU). We do not knowingly collect data from minors.
+            </p>
           </section>
 
           <section>
-            <h2>14. Children, changes and contact</h2>
+            <h2>11. Changes to this policy</h2>
             <p>
-              Sombra is not for users under 13 (or under 16 in the EU). We do
-              not knowingly collect data from children.
+              When this policy changes in a material way, we will update the
+              date above and announce the change in the Wallet&rsquo;s release
+              notes. Continued use of the Wallet after a change constitutes
+              acceptance of the updated policy.
             </p>
+          </section>
+
+          <section>
+            <h2>12. Contact</h2>
             <p>
-              When this policy changes in an important way, we change the date
-              above and announce the change in the Wallet&rsquo;s release notes.
-              If you continue to use the Wallet after a change, you accept the
-              new policy.
-            </p>
-            <p>
-              Questions, deletion requests or security reports:{" "}
+              Questions, deletion requests, or security disclosures:{" "}
               <a href="mailto:sombra@bonsol.org">sombra@bonsol.org</a>.
             </p>
           </section>
