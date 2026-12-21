@@ -12,10 +12,6 @@ export const metadata: Metadata = {
 
 const LAST_UPDATED = "December 21, 2026";
 
-// TODO: fill in before this page goes live.
-const RELAYER_RETENTION = "[TODO: N days]";
-const ACCESS_LOG_RETENTION = "[TODO: N days]";
-
 export default function PrivacyPage() {
   return (
     <>
@@ -50,7 +46,6 @@ export default function PrivacyPage() {
 
           <aside className="legal-callout">
             <p>
-              {/* TODO: Jayant to confirm this notice, including any audit wording. */}
               <strong>Beta notice.</strong> Sombra is currently in beta and
               operates on Solana Mainnet. Transactions move real tokens with
               real value. This is pre-release software: it may contain bugs, and
@@ -171,10 +166,6 @@ export default function PrivacyPage() {
                 page, that token and the chart range you pick, and returns
                 prices, token details, icons, and price charts. It fetches this
                 data from Jupiter and Birdeye itself, so they do not see you.
-                {/* TODO: remove the next sentence if the Wallet's GitHub image fallback is removed. */}
-                If the market service has no icon for a token, the Wallet may
-                fetch it from GitHub (raw.githubusercontent.com), which then
-                sees your IP address.
               </li>
               <li>
                 <strong>Remote prover</strong> (default) — by default, the
@@ -227,9 +218,7 @@ export default function PrivacyPage() {
               To help us fix bugs and understand which features are used, the
               Wallet includes two optional telemetry streams: product analytics
               (PostHog) and crash reporting (Sentry). Both are{" "}
-              <strong>off by default</strong>.{" "}
-              {/* TODO: true once wallet PR #64 (Allow turns on both) ships. */}
-              During setup the Wallet asks you once: &ldquo;Allow&rdquo; turns
+              <strong>off by default</strong>. During setup the Wallet asks you once: &ldquo;Allow&rdquo; turns
               on both, and &ldquo;No thanks&rdquo; leaves both off. Each has its
               own switch in Settings, and turning a switch off stops that stream
               immediately.
@@ -421,9 +410,10 @@ export default function PrivacyPage() {
                 not written to persistent storage.
               </li>
               <li>
-                {/* TODO: confirm the relayer retention limit and that the indexer guards are deployed. */}
+                {/* TODO: confirm the indexer guards are deployed. */}
                 <strong>Relayer and indexer</strong> — the relayer keeps the
-                public fields of an action for {RELAYER_RETENTION}. The indexer
+                public fields of an action, which are also public on the Solana
+                ledger. The indexer
                 keeps pool data, proofs, and encrypted payloads for as long as
                 the service runs, because Wallets need them to sync; we do not
                 offer them to the public. The resulting transactions are, by
@@ -432,9 +422,8 @@ export default function PrivacyPage() {
               <li>
                 <strong>Solana RPC metadata</strong> — standard request metadata
                 (including your IP address) may be logged by Bonsol&rsquo;s
-                services for up to {ACCESS_LOG_RETENTION}, and by the upstream
-                RPC provider under their own retention policy, which we do not
-                control.
+                services, and by the upstream RPC provider under their own
+                retention policy, which we do not control.
               </li>
               <li>
                 <strong>Analytics &amp; crash-reporting data</strong> — when the
