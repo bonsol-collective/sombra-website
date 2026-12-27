@@ -17,7 +17,7 @@ from the shielded-pool model used by Zcash.
 - Network: Solana
 - Launch: Mainnet beta, Q2 2026
 - Post-quantum KEM: ML-KEM-1024 (NIST FIPS 203)
-- AEAD encryption: ChaCha20-Poly1305
+- AEAD encryption: AES-256-GCM
 - Proof system: RISC0 STARKs (zero-knowledge, quantum-resistant)
 - Transaction model: UTXO with per-UTXO amount privacy
 - Ownership model: Signature-free (ZK proof of knowledge of ML-KEM secret key)

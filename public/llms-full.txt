@@ -36,7 +36,7 @@ Lattices, not elliptic curves. Hard to break - today and after.
 
 ## How it works - One UTXO. Three moments.
 
-### 01. Encrypt (ChaCha20-Poly1305 / ML-KEM-1024)
+### 01. Encrypt (AES-256-GCM / ML-KEM-1024)
 
 Your payload is wrapped in authenticated encryption, keyed by an ML-KEM-1024
 shared secret. One-time use, per UTXO. Only the receiver can read it.
@@ -65,7 +65,7 @@ no signatures to forge.
 ### Cryptographic stack
 
 - Key exchange: ML-KEM-1024 (NIST FIPS 203)
-- Encryption: ChaCha20-Poly1305
+- Encryption: AES-256-GCM
 - Proof system: RISC0 STARK
 - GPU proof time: ~2 seconds on RTX 3090
 
@@ -99,7 +99,7 @@ Key differentiators:
   shared secret with the receiver.
 - **ML-KEM** - Module Lattice-based Key Encapsulation Mechanism. The NIST FIPS
   203 standard name for the algorithm standardized from Kyber.
-- **ChaCha20-Poly1305** - Authenticated encryption with associated data
+- **AES-256-GCM** - Authenticated encryption with associated data
   (AEAD). Used to encrypt the UTXO payload after ML-KEM derives a key.
 - **RISC0 STARK** - Zero-knowledge proof system that runs a RISC-V virtual
   machine inside a STARK prover. Hash-based, so quantum-resistant. Sombra uses
