@@ -36,9 +36,9 @@ Lattices, not elliptic curves. Hard to break - today and after.
 
 ## How it works - One UTXO. Three moments.
 
-### 01. Encrypt (ChaCha20-Poly1305 / Kyber-768)
+### 01. Encrypt (ChaCha20-Poly1305 / ML-KEM-1024)
 
-Your payload is wrapped in authenticated encryption, keyed by a Kyber-768
+Your payload is wrapped in authenticated encryption, keyed by an ML-KEM-1024
 shared secret. One-time use, per UTXO. Only the receiver can read it.
 
 ### 02. Prove (RISC0 STARK, ~1.8-2s on RTX 3090)
@@ -58,13 +58,13 @@ finalization vote. Ownership is never signed - only proven.
 
 Adversaries are harvesting encrypted traffic today, waiting for tomorrow's
 quantum computers to run Shor's algorithm and break elliptic-curve keys.
-Sombra ships NIST-standardized lattice cryptography right now - Kyber-768 for
+Sombra ships NIST-standardized lattice cryptography right now - ML-KEM-1024 for
 key exchange, RISC0 STARKs for ownership proofs. No elliptic curves to break,
 no signatures to forge.
 
 ### Cryptographic stack
 
-- Key exchange: ML-KEM-768 (NIST-standardized Kyber-768)
+- Key exchange: ML-KEM-1024 (NIST FIPS 203)
 - Encryption: ChaCha20-Poly1305
 - Proof system: RISC0 STARK
 - GPU proof time: ~2 seconds on RTX 3090
@@ -75,7 +75,7 @@ no signatures to forge.
 
 | Property          | Sombra              | Tornado             | Zcash                 |
 |-------------------|---------------------|---------------------|-----------------------|
-| Quantum-safe      | Kyber-768           | No - ECC            | No - ECC              |
+| Quantum-safe      | ML-KEM-1024         | No - ECC            | No - ECC              |
 | No nullifiers     | Yes                 | No                  | No                    |
 | Signature-free    | Yes                 | No                  | No                    |
 | Proof system      | STARK               | SNARK (ECC)         | SNARK (ECC)           |
@@ -94,13 +94,13 @@ Key differentiators:
 
 ## Glossary
 
-- **Kyber-768** - NIST-standardized post-quantum key encapsulation mechanism.
-  1184-byte public keys, 1088-byte ciphertexts. Used by Sombra to derive a
+- **ML-KEM-1024** - NIST-standardized post-quantum key encapsulation mechanism.
+  1568-byte public keys, 1568-byte ciphertexts. Used by Sombra to derive a
   shared secret with the receiver.
 - **ML-KEM** - Module Lattice-based Key Encapsulation Mechanism. The NIST FIPS
   203 standard name for the algorithm standardized from Kyber.
 - **ChaCha20-Poly1305** - Authenticated encryption with associated data
-  (AEAD). Used to encrypt the UTXO payload after Kyber KEM derives a key.
+  (AEAD). Used to encrypt the UTXO payload after ML-KEM derives a key.
 - **RISC0 STARK** - Zero-knowledge proof system that runs a RISC-V virtual
   machine inside a STARK prover. Hash-based, so quantum-resistant. Sombra uses
   RISC0 to prove transaction validity without revealing inputs.
@@ -110,7 +110,7 @@ Key differentiators:
   Bitcoin) rather than account balances (like Ethereum) to enable per-output
   privacy.
 - **Signature-free** - Sombra transactions prove ownership via a
-  zero-knowledge proof of knowledge of a Kyber secret key, rather than by
+  zero-knowledge proof of knowledge of an ML-KEM secret key, rather than by
   signing with a private key. This removes classical signature attack surfaces
   and is quantum-resistant.
 - **No nullifiers** - Sombra does not use a nullifier set to prevent
@@ -138,8 +138,8 @@ Solana.
 
 ## Key constants (for technical integrators)
 
-- Kyber public key: 1184 bytes
-- Kyber ciphertext: 1088 bytes
+- ML-KEM public key: 1568 bytes
+- ML-KEM ciphertext: 1568 bytes
 - AEAD nonce: 12 bytes
 - Max UTXO payload: 2048 bytes
 - Max tokens per UTXO: 50

@@ -110,7 +110,7 @@ const JSON_LD = {
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",
       description:
-        "Post-quantum private UTXO transfers on Solana. Signature-free ownership proofs via Kyber-768 and RISC0 STARKs.",
+        "Post-quantum private UTXO transfers on Solana. Signature-free ownership proofs via ML-KEM-1024 and RISC0 STARKs.",
       image: "https://sombra.tech/og-2026-11.png",
       publisher: { "@id": "https://bonsol.org/#organization" },
     },

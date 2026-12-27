@@ -1,7 +1,7 @@
 # Sombra
 
 > Post-quantum private UTXO transfers on Solana. Signature-free ownership
-> proofs via Kyber-768 and RISC0 STARKs. Built by Bonsol Labs.
+> proofs via ML-KEM-1024 and RISC0 STARKs. Built by Bonsol Labs.
 
 Sombra is a privacy layer for Solana that ships quantum-safe cryptography from
 day one. Transactions are signature-free - ownership is proven via zero-knowledge
@@ -16,11 +16,11 @@ from the shielded-pool model used by Zcash.
 ## Key facts
 - Network: Solana
 - Launch: Mainnet beta, Q2 2026
-- Post-quantum KEM: Kyber-768 (NIST ML-KEM-768 standard)
+- Post-quantum KEM: ML-KEM-1024 (NIST FIPS 203)
 - AEAD encryption: ChaCha20-Poly1305
 - Proof system: RISC0 STARKs (zero-knowledge, quantum-resistant)
 - Transaction model: UTXO with per-UTXO amount privacy
-- Ownership model: Signature-free (ZK proof of knowledge of Kyber secret key)
+- Ownership model: Signature-free (ZK proof of knowledge of ML-KEM secret key)
 - GPU proof time: ~2 seconds on RTX 3090
 
 ## Differentiators
