@@ -19,7 +19,7 @@ export function Hero() {
         <br />
         Privacy built to last with post-quantum cryptography.
       </p>
-      <ButtonLink href="https://chromewebstore.google.com/detail/sombra/nkhfcciblohgagbemdbnmdmekekdejga" arrow className={s.cta}>Try the beta here</ButtonLink>
+      <ButtonLink href="https://chromewebstore.google.com/detail/sombra/nkhfcciblohgagbemdbnmdmekekdejga" arrow className={s.cta}>Try the beta</ButtonLink>
     </section>
   );
 }

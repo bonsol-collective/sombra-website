@@ -1,7 +1,7 @@
 import { DefiMesh } from "./DefiMesh";
 import s from "./PrivateDefi.module.css";
 
-/** Figma 3:6025 (desktop) / 347:80 (mobile). No CTA: the hero's "Try the beta here" sits right above. */
+/** Figma 3:6025 (desktop) / 347:80 (mobile). No CTA: the hero's "Try the beta" sits right above. */
 export function PrivateDefi() {
   return (
     <section className={s.section}>
