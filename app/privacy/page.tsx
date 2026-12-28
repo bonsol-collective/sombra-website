@@ -35,8 +35,7 @@ export default function PrivacyPage() {
               and which you can switch off at any time in Settings (see Section
               5). Below is the full breakdown of what data exists, where it
               lives, and what crosses a network. To make a proof, the Wallet
-              sends your proof inputs, including the keys that control your
-              private balance, encrypted to a
+              sends your proof inputs, including your spend key, encrypted to a
               hardware-attested enclave, so the proving server operator cannot
               read them. See Section 4 for detail. This website (sombra.tech) is separate: it
               uses Google Analytics only if you accept in the cookie banner, and
@@ -176,8 +175,8 @@ export default function PrivacyPage() {
                 inputs end to end to that enclave. These inputs include the
                 decrypted contents of the UTXOs you are spending, the
                 recipients and amounts of the action, and the keys needed to
-                prove that you own those UTXOs, which control your whole
-                private balance. Your password, your seed
+                prove that you own those UTXOs (your spend key and your
+                nullifier key). Your viewing keys, your password, your seed
                 phrase, and your encrypted vault are never sent. Only the
                 enclave can read the inputs; Bonsol operators cannot read them
                 in transit or at rest, and you trust the enclave&rsquo;s
