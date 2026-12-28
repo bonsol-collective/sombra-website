@@ -12,7 +12,7 @@ export function TrustHero() {
         <p className={`t-body ${s.text}`}>
           Other privacy protocols rely on classical encryption that future quantum computers will
           decrypt retroactively. Sombra seals financial records with NIST post-quantum cryptography
-          (ML-KEM-768) from day one.
+          (ML-KEM-1024) from day one.
         </p>
         <ButtonLink href="/demo">Request demo</ButtonLink>
       </div>
