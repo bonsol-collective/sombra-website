@@ -10,7 +10,7 @@ not digital signatures. Transactions are signature-free.
 - Website: https://sombra.tech
 - Whitepaper: https://sombra.tech/whitepaper.pdf
 - Publisher: Bonsol Labs (https://bonsol.org)
-- Launch: Mainnet beta, Q2 2026
+- Launch: Public mainnet beta, December 2026
 - Twitter/X: https://x.com/bonsol_labs
 - Telegram: https://t.me/+l2s8ejQ170U2ZDUx
 
@@ -145,4 +145,4 @@ Solana.
 - Max UTXO payload: 2048 bytes
 - Max tokens per UTXO: 50
 - Proof system: RISC0 zkVM 3.0.4
-- Target chain: Solana mainnet (Q2 2026 beta)
+- Target chain: Solana mainnet (public beta, December 2026)

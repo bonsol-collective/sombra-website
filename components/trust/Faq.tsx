@@ -9,7 +9,7 @@ const FAQ: { q: string; a: string[] }[] = [
     q: "Is Sombra a mixer?",
     a: [
       "No. Sombra is an institutional private payment protocol with compliance built into the architecture.",
-      "Scoped weekly audit access and zero-knowledge disclosure proofs work on devnet today, with deposit screening and clean-funds proofs on the roadmap. Funds can always exit to a public Solana address.",
+      "Scoped weekly audit access and zero-knowledge disclosure proofs work on mainnet today, with deposit screening and clean-funds proofs on the roadmap. Funds can always exit to a public Solana address.",
     ],
   },
   {
