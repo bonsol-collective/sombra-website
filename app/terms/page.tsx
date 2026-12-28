@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const LAST_UPDATED = "July 1, 2026";
+const LAST_UPDATED = "December 21, 2026";
 
 export default function TermsPage() {
   return (
@@ -50,18 +50,13 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2>2. Beta software and DevNet</h2>
+            <h2>2. Beta software</h2>
             <p>
-              Sombra is currently a beta release that operates on the Solana
-              DevNet test network only. DevNet tokens are test tokens and have no
-              monetary value. The Software is pre-release and provided for testing
-              and evaluation: it may contain defects, behave unpredictably, lose
-              or reset your local data and test wallets between updates, and
-              change materially or be discontinued at any time. Do not use the
-              beta to store anything of value, and do not rely on it for any
-              production or financial purpose. When Sombra later supports Solana
-              Mainnet and real funds, these Terms will be updated and your
-              acceptance will be requested again.
+              Sombra is currently a beta release that operates on Solana
+              Mainnet. Transactions move real tokens with real value. The
+              Software is pre-release: it may contain defects, behave
+              unpredictably, and change materially or be discontinued at any
+              time. Use it only with funds you can afford to lose.
             </p>
           </section>
 
@@ -112,8 +107,8 @@ export default function TermsPage() {
             <h2>6. Third-party networks and services</h2>
             <p>
               The Software interacts with the Solana blockchain and with
-              Bonsol-operated infrastructure (QFire relay, optional remote
-              prover). Solana is a decentralized public network operated by
+              Bonsol-operated infrastructure (the Sombra RPC, relayer, indexer,
+              market service, and remote prover, which is the default). Solana is a decentralized public network operated by
               third parties; we have no control over it, its validators, or
               its forks. Outages, congestion, reorganizations, or chain forks
               on Solana may delay, prevent, or alter your transactions. We
@@ -128,8 +123,9 @@ export default function TermsPage() {
             <aside className="legal-callout">
               <p>
                 <strong>Analytics &amp; crash reporting are optional.</strong>{" "}
-                Both are anonymous, carry no distinct user identifier, and can
-                be switched off in Settings. See the{" "}
+                Both are off until you allow them, and can be switched off in
+                Settings. Usage analytics carry a random install ID; crash
+                reports carry none. See the{" "}
                 <a href="https://sombra.tech/privacy">Privacy Policy</a> for the
                 full breakdown.
               </p>
@@ -167,10 +163,11 @@ export default function TermsPage() {
           <section>
             <h2>9. No refunds</h2>
             <p>
-              The Software is free to use. Bonsol does not collect
-              subscription fees from end users for the Wallet. On-chain
-              network fees, prover fees, and any third-party fees are not
-              paid to Bonsol and are not refundable.
+              The Software is free to install. Bonsol does not collect
+              subscription fees from end users for the Wallet. Private actions
+              may carry a platform fee and a relayer fee, shown before you
+              confirm. These fees, on-chain network fees, and any third-party
+              fees are not refundable.
             </p>
           </section>
 
