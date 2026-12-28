@@ -15,7 +15,7 @@ shielded pool, and nullifiers prevent double-spending.
 
 ## Key facts
 - Network: Solana
-- Launch: Mainnet beta, Q2 2026
+- Launch: Public mainnet beta, December 2026
 - Post-quantum KEM: ML-KEM-1024 (NIST FIPS 203)
 - AEAD encryption: AES-256-GCM
 - Proof system: RISC0 STARKs (zero-knowledge, quantum-resistant)
