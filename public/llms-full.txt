@@ -76,19 +76,17 @@ no signatures to forge.
 | Property          | Sombra              | Tornado             | Zcash                 |
 |-------------------|---------------------|---------------------|-----------------------|
 | Quantum-safe      | ML-KEM-1024         | No - ECC            | No - ECC              |
-| No nullifiers     | Yes                 | No                  | No                    |
 | Signature-free    | Yes                 | No                  | No                    |
 | Proof system      | STARK               | SNARK (ECC)         | SNARK (ECC)           |
 | Multi-token       | Any SPL token       | Fixed denominations | ZEC only              |
-| Amount privacy    | Yes - per-UTXO      | Fixed only          | Yes - shielded pool   |
+| Amount privacy    | Yes - shielded pool | Fixed only          | Yes - shielded pool   |
 
 Key differentiators:
 
 - Sombra is the only post-quantum privacy protocol on Solana
-- Sombra uses per-UTXO amount privacy, distinct from Zcash's shielded pool
+- Sombra is a shielded pool like Zcash, but with post-quantum encryption
+  (ML-KEM-1024) and STARK proofs instead of elliptic curves
 - Sombra's ownership is proven via ZK, not signed - removes an entire attack class
-- Sombra has no nullifier set, avoiding the scaling and privacy issues of
-  nullifier-based schemes
 
 ---
 
@@ -113,10 +111,13 @@ Key differentiators:
   zero-knowledge proof of knowledge of an ML-KEM secret key, rather than by
   signing with a private key. This removes classical signature attack surfaces
   and is quantum-resistant.
-- **No nullifiers** - Sombra does not use a nullifier set to prevent
-  double-spending. Instead, UTXO chain validity is enforced by the ZK proof
-  itself. This avoids the storage and privacy tradeoffs of nullifier-based
-  schemes.
+- **Shielded pool** - The shared set of private notes (UTXOs), recorded
+  as commitments in a Merkle tree on Solana. A spend proves in zero knowledge that its
+  note is in the pool, without showing which one.
+- **Nullifier** - A one-time value derived from a note with its owner's secret
+  nullifier key. Spending a note publishes its nullifier, and the Solana
+  program rejects one that is already spent. This prevents double-spending
+  without revealing which note was spent.
 - **Attestation quorum** - A threshold of registered Sombra nodes that verify
   the STARK proof off-chain and submit an attestation vote on-chain. The
   Solana program finalizes the transaction once quorum is reached.

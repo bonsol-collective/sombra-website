@@ -5,8 +5,8 @@
 
 Sombra is a privacy layer for Solana that ships quantum-safe cryptography from
 day one. Transactions are signature-free - ownership is proven via zero-knowledge
-proofs of knowledge, not digital signatures. Amount privacy is per-UTXO, distinct
-from the shielded-pool model used by Zcash.
+proofs of knowledge, not digital signatures. Private balances are notes in a
+shielded pool, and nullifiers prevent double-spending.
 
 ## Core docs
 - [Whitepaper](https://sombra.tech/whitepaper.pdf): Full protocol specification (PDF)
@@ -19,13 +19,13 @@ from the shielded-pool model used by Zcash.
 - Post-quantum KEM: ML-KEM-1024 (NIST FIPS 203)
 - AEAD encryption: AES-256-GCM
 - Proof system: RISC0 STARKs (zero-knowledge, quantum-resistant)
-- Transaction model: UTXO with per-UTXO amount privacy
+- Transaction model: Shielded pool of UTXO notes, with nullifiers against double-spending
 - Ownership model: Signature-free (ZK proof of knowledge of ML-KEM secret key)
 - GPU proof time: ~2 seconds on RTX 3090
 
 ## Differentiators
 - Only post-quantum privacy protocol on Solana
-- Per-UTXO amount privacy, not a shielded pool
+- Post-quantum shielded pool: ML-KEM-1024 encryption and STARK proofs
 - Signature-free ownership proofs
 - Solana-native - no bridges, no wrapped tokens
 
