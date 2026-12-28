@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Privacy Policy — Sombra",
   description:
-    "How Sombra handles user data. The Wallet collects no personal data, its optional analytics and crash reporting are off until you allow them, and your recovery phrase and password never leave your device. This site uses Google Analytics only if you accept.",
+    "How Sombra handles user data. The Wallet collects no personal data, its optional analytics and crash reporting are off until you allow them, and your recovery phrase never leaves your device. This site uses Google Analytics only if you accept.",
   alternates: { canonical: "/privacy" },
   robots: { index: true, follow: true },
 };
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
             <p>
               Sombra is a self-custody, post-quantum privacy protocol for
               Solana. The Wallet collects no personal data, and your recovery
-              phrase and password never leave your device. The Wallet does include optional
+              phrase never leaves your device. The Wallet does include optional
               analytics and crash reporting, which stay off until you allow them
               and which you can switch off at any time in Settings (see Section
               5). Below is the full breakdown of what data exists, where it
