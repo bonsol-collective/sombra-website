@@ -5,12 +5,12 @@ import { Footer } from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Privacy Policy — Sombra",
   description:
-    "How Sombra handles user data. The Wallet collects no personal data, its optional analytics and crash reporting are off until you allow them, and your private keys never leave your device. This site uses Google Analytics only if you accept.",
+    "How Sombra handles user data. The Wallet collects no personal data, its optional analytics and crash reporting are off until you allow them, and your recovery phrase never leaves your device. This site uses Google Analytics only if you accept.",
   alternates: { canonical: "/privacy" },
   robots: { index: true, follow: true },
 };
 
-const LAST_UPDATED = "December 21, 2026";
+const LAST_UPDATED = "December 29, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -29,16 +29,15 @@ export default function PrivacyPage() {
             <h2>Summary</h2>
             <p>
               Sombra is a self-custody, post-quantum privacy protocol for
-              Solana. The Wallet collects no personal data, and your private keys
-              never leave your device. The Wallet does include optional
+              Solana. The Wallet collects no personal data, and your recovery
+              phrase never leaves your device. The Wallet does include optional
               analytics and crash reporting, which stay off until you allow them
               and which you can switch off at any time in Settings (see Section
               5). Below is the full breakdown of what data exists, where it
-              lives, and what crosses a network. If you use the default remote
-              prover, your proof inputs are sent encrypted to a
+              lives, and what crosses a network. To make a proof, the Wallet
+              sends your proof inputs, including your spend key, encrypted to a
               hardware-attested enclave, so the proving server operator cannot
-              read them. See Section 4 for detail, and switch to Local prover
-              mode if you require zero trust. This website (sombra.tech) is separate: it
+              read them. See Section 4 for detail. This website (sombra.tech) is separate: it
               uses Google Analytics only if you accept in the cookie banner, and
               the demo form collects your contact details (see Section 8).
             </p>
@@ -168,7 +167,7 @@ export default function PrivacyPage() {
                 data from Jupiter and Birdeye itself, so they do not see you.
               </li>
               <li>
-                <strong>Remote prover</strong> (default) — by default, the
+                <strong>Remote prover</strong> — the
                 proof inputs needed to generate your ZK proof are sent to a
                 Bonsol-operated proving server that runs inside a
                 hardware-attested enclave (AMD SEV-SNP). The Wallet first
@@ -176,23 +175,13 @@ export default function PrivacyPage() {
                 inputs end to end to that enclave. These inputs include the
                 decrypted contents of the UTXOs you are spending, the
                 recipients and amounts of the action, and the keys needed to
-                prove that you own those UTXOs. Your password, your seed
+                prove that you own those UTXOs (your spend key and your
+                nullifier key). Your viewing keys, your password, your seed
                 phrase, and your encrypted vault are never sent. Only the
                 enclave can read the inputs; Bonsol operators cannot read them
                 in transit or at rest, and you trust the enclave&rsquo;s
-                hardware to keep them private. Users who
-                require zero trust in the proving operator can switch prover
-                mode to &ldquo;Local&rdquo; in Settings (this requires
-                separately installing the Sombra prover daemon and disables
-                remote proving entirely).
-              </li>
-              <li>
-                <strong>Local prover daemon</strong> (advanced, opt-in) — if
-                you separately download and install the Sombra prover daemon
-                and switch prover mode in Settings, proofs are generated on
-                your own machine. The Wallet talks to the daemon only via
-                Chrome native messaging; nothing leaves your device for proof
-                generation in this mode.
+                hardware to keep them private. Proving on your own machine is
+                not available in the current version of the Wallet.
               </li>
               <li>
                 <strong>Analytics (PostHog)</strong> and{" "}
@@ -331,7 +320,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <code>nativeMessaging</code> — to communicate with the local
-                Sombra prover daemon.
+                Sombra prover daemon. The current version of the Wallet does
+                not use it.
               </li>
               <li>
                 <code>alarms</code> — to schedule background checks on
@@ -350,9 +340,7 @@ export default function PrivacyPage() {
                 <code>host_permissions</code> — limited to the Sombra RPC,
                 indexer, relayer, and remote prover, the prover&rsquo;s
                 attestation list, and AMD&rsquo;s attestation certificate
-                service (kdsintf.amd.com) (the Wallet uses the remote prover by
-                default; the local daemon path uses native messaging instead,
-                which doesn&rsquo;t require an HTTPS host permission).
+                service (kdsintf.amd.com).
                 No content scripts; the extension never reads or modifies any
                 website you visit.
               </li>
